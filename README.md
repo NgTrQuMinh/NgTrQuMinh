@@ -6,7 +6,7 @@
 
 ## Introduction
 
-Hi! I'm **Minh** ([@NgTrQuMinh](https://github.com/NgTrQuMinh)) — a web developer from Vietnam. I'm always learning new technologies and enjoy working in a team on interesting projects.<br/>
+Hi👋! I'm **Minh** ([@NgTrQuMinh](https://github.com/NgTrQuMinh)) — a web developer from Vietnam. I'm always learning new technologies and enjoy working in a team on interesting projects.<br/>
 
 <p>
   <a href="mailto:nguyentranquangminh207@gmail.com"><img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
