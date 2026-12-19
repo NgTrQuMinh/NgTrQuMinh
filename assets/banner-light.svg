@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400" role="img" aria-labelledby="b-light-title b-light-desc">
+  <title id="b-light-title">Nguyễn Trần Quang Minh — Web Developer</title>
+  <desc id="b-light-desc">Banner giới thiệu Nguyễn Trần Quang Minh (@NgTrQuMinh), Web Developer đến từ Việt Nam, với React, Node.js, MongoDB và MySQL.</desc>
+  <defs>
+    <linearGradient id="b-light-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F8FAFF"/>
+      <stop offset="55%" stop-color="#EEF4FF"/>
+      <stop offset="100%" stop-color="#E9F1FF"/>
+    </linearGradient>
+    <radialGradient id="b-light-glow-a" cx="15%" cy="10%" r="65%">
+      <stop offset="0%" stop-color="#67E8F9" stop-opacity="0.36"/>
+      <stop offset="100%" stop-color="#67E8F9" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="b-light-glow-b" cx="88%" cy="92%" r="62%">
+      <stop offset="0%" stop-color="#C4B5FD" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#C4B5FD" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="b-light-win-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="b-light-name" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0891B2"/>
+      <stop offset="52%" stop-color="#4F46E5"/>
+      <stop offset="100%" stop-color="#9333EA"/>
+    </linearGradient>
+    <linearGradient id="b-light-ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6366F1" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#6366F1" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="b-light-border" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0F172A" stop-opacity="0.14"/>
+      <stop offset="55%" stop-color="#0F172A" stop-opacity="0.06300000000000001"/>
+      <stop offset="100%" stop-color="#6366F1" stop-opacity="0.28"/>
+    </linearGradient>
+    <pattern id="b-light-dots" width="30" height="30" patternUnits="userSpaceOnUse">
+      <circle cx="1.4" cy="1.4" r="1.35" fill="#0F172A" fill-opacity="0.065"/>
+    </pattern>
+    <clipPath id="b-light-clip">
+      <rect x="0" y="0" width="1280" height="400" rx="30"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#b-light-clip)">
+    <rect x="0" y="0" width="1280" height="400" fill="url(#b-light-bg)"/>
+    <rect x="0" y="0" width="1280" height="400" fill="url(#b-light-glow-a)"/>
+    <rect x="0" y="0" width="1280" height="400" fill="url(#b-light-glow-b)"/>
+    <rect x="0" y="0" width="1280" height="400" fill="url(#b-light-dots)"/>
+
+    <!-- Decorative rings behind the code window -->
+    <g fill="none">
+      <circle cx="1030" cy="200" r="236" stroke="url(#b-light-ring)" stroke-width="1.4"/>
+      <circle cx="1030" cy="200" r="176" stroke="url(#b-light-ring)" stroke-width="1.1" stroke-dasharray="2 10"/>
+    </g>
+
+    <!-- Sparkles -->
+    <g stroke="#4F46E5" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round">
+      <path d="M804 58v12M798 64h12"/>
+      <path d="M1242 320v10M1237 325h10"/>
+      <path d="M790 336v8M786 340h8"/>
+    </g>
+
+    <!-- Eyebrow pill -->
+    <g>
+      <rect x="64" y="50" width="228" height="34" rx="17" fill="#FFFFFF" fill-opacity="0.8" stroke="#0F172A" stroke-opacity="0.1"/>
+      <circle cx="86" cy="67" r="4" fill="#0891B2"/>
+      <text x="102" y="71.5" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12" font-weight="600" letter-spacing="2.2" fill="#475569">XIN CHÀO · HELLO</text>
+    </g>
+
+    <!-- Name -->
+    <text x="62" y="166" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="68" font-weight="800" letter-spacing="-1.5" fill="#0F172A">Nguyễn Trần</text>
+    <text x="62" y="240" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="68" font-weight="800" letter-spacing="-1.5" fill="url(#b-light-name)">Quang Minh</text>
+
+    <!-- Handle + role -->
+    <text x="66" y="283" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="19" font-weight="600" fill="#0891B2">@NgTrQuMinh</text>
+    <circle cx="212" cy="276.5" r="3.2" fill="#64748B" fill-opacity="0.85"/>
+    <text x="228" y="283" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="20.5" font-weight="500" fill="#475569">Web Developer · React × Node.js × MongoDB / MySQL</text>
+
+    <!-- Info pills -->
+    <g>
+      <rect x="64" y="320" width="154" height="36" rx="18" fill="#FFFFFF" fill-opacity="0.8" stroke="#0F172A" stroke-opacity="0.1"/>
+      <circle cx="84" cy="338" r="4" fill="#0891B2"/>
+      <text x="97" y="343.5" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#334155">Full-stack Web</text>
+    </g>
+    <g>
+      <rect x="230" y="320" width="161" height="36" rx="18" fill="#FFFFFF" fill-opacity="0.8" stroke="#0F172A" stroke-opacity="0.1"/>
+      <circle cx="250" cy="338" r="4" fill="#7C3AED"/>
+      <text x="263" y="343.5" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#334155">Vietnam · UTC+7</text>
+    </g>
+    <g>
+      <rect x="403" y="320" width="192" height="36" rx="18" fill="#FFFFFF" fill-opacity="0.8" stroke="#0F172A" stroke-opacity="0.1"/>
+      <circle cx="423" cy="338" r="4" fill="#059669"/>
+      <text x="436" y="343.5" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#334155">Open to collaborate</text>
+    </g>
+
+    <!-- Glass code window -->
+    <ellipse cx="1030" cy="200" rx="250" ry="168" fill="url(#b-light-win-glow)"/>
+    <rect x="850" y="74" width="376" height="274" rx="22" fill="#1E3A8A" fill-opacity="0.12"/>
+    <rect x="842" y="62" width="376" height="274" rx="22" fill="#FFFFFF" fill-opacity="0.94" stroke="#0F172A" stroke-opacity="0.12" stroke-width="1.2"/>
+    <circle cx="868" cy="89" r="5.5" fill="#F87171"/>
+    <circle cx="888" cy="89" r="5.5" fill="#F59E0B"/>
+    <circle cx="908" cy="89" r="5.5" fill="#34D399"/>
+    <text x="930" y="94" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12.5" fill="#64748B">minh.ts</text>
+    <circle cx="1189" cy="89" r="3.2" fill="#34D399"/>
+    <text x="1181" y="94" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11.5" letter-spacing="0.8" fill="#64748B">LIVE</text>
+    <line x1="842" y1="112" x2="1218" y2="112" stroke="#0F172A" stroke-opacity="0.08"/>
+
+    <text x="870" y="150" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="16"><tspan fill="#7C3AED">const </tspan><tspan fill="#0369A1">minh</tspan><tspan fill="#64748B"> = {</tspan></text>
+    <text x="870" y="177" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="16"><tspan dx="15" fill="#0E7490">name</tspan><tspan fill="#64748B">: </tspan><tspan fill="#15803D">&quot;Quang Minh&quot;</tspan><tspan fill="#64748B">,</tspan></text>
+    <text x="870" y="204" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="16"><tspan dx="15" fill="#0E7490">role</tspan><tspan fill="#64748B">: </tspan><tspan fill="#15803D">&quot;Web Developer&quot;</tspan><tspan fill="#64748B">,</tspan></text>
+    <text x="870" y="231" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="16"><tspan dx="15" fill="#0E7490">stack</tspan><tspan fill="#64748B">: [</tspan><tspan fill="#15803D">&quot;React&quot;</tspan><tspan fill="#64748B">, </tspan><tspan fill="#15803D">&quot;Node.js&quot;</tspan><tspan fill="#64748B">],</tspan></text>
+    <text x="870" y="258" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="16"><tspan dx="15" fill="#0E7490">db</tspan><tspan fill="#64748B">: [</tspan><tspan fill="#15803D">&quot;MongoDB&quot;</tspan><tspan fill="#64748B">, </tspan><tspan fill="#15803D">&quot;MySQL&quot;</tspan><tspan fill="#64748B">],</tspan></text>
+    <text x="870" y="285" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="16"><tspan dx="15" fill="#0E7490">openTo</tspan><tspan fill="#64748B">: </tspan><tspan fill="#15803D">&quot;collaborate&quot;</tspan><tspan fill="#64748B">,</tspan></text>
+    <text x="870" y="312" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="16"><tspan fill="#64748B">};</tspan></text>
+  </g>
+
+  <rect x="0.75" y="0.75" width="1278.5" height="398.5" rx="29.5" fill="none" stroke="url(#b-light-border)" stroke-width="1.5"/>
+</svg>
