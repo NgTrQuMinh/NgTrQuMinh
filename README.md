@@ -37,34 +37,42 @@ Hi! I'm **Minh** ([@NgTrQuMinh](https://github.com/NgTrQuMinh)) — a web develo
 ![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
 ![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)<br/><br/>
 
+## Music
+
+<p align="center">
+  <a href="https://listenbrainz.org/user/NgTrQuMinh/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/listenbrainz-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="assets/listenbrainz-light.svg" />
+      <img src="assets/listenbrainz-light.svg" width="440" alt="ListenBrainz — recently played tracks by NgTrQuMinh" />
+    </picture>
+  </a>
+</p>
+
 ## GitHub Stats
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=NgTrQuMinh&amp;theme=tokyonight" />
-    <source media="(prefers-color-scheme: light)" srcset="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=NgTrQuMinh&amp;theme=github" />
-    <img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=NgTrQuMinh&amp;theme=github" width="100%" alt="GitHub profile details: contributions, public repositories, joined date" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=NgTrQuMinh&amp;theme=github_dark&amp;bg_color=1A1A19&amp;border_color=2E2D2A&amp;title_color=E7E5E4&amp;text_color=A8A29E&amp;icon_color=A8A29E&amp;chart_color=9A958D" />
+    <source media="(prefers-color-scheme: light)" srcset="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=NgTrQuMinh&amp;theme=github&amp;bg_color=F7F6F4&amp;border_color=E7E5E2&amp;title_color=1C1917&amp;text_color=57534E&amp;icon_color=78716C&amp;chart_color=8A857E" />
+    <img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=NgTrQuMinh&amp;theme=github&amp;bg_color=F7F6F4&amp;border_color=E7E5E2&amp;title_color=1C1917&amp;text_color=57534E&amp;icon_color=78716C&amp;chart_color=8A857E" width="100%" alt="GitHub profile details: contributions, public repositories, joined date" />
   </picture>
 </p>
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=NgTrQuMinh&amp;layout=compact&amp;langs_count=8&amp;theme=tokyonight&amp;hide_border=true&amp;border_radius=12&amp;include_all_commits=true&amp;count_private=true" />
-    <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=NgTrQuMinh&amp;layout=compact&amp;langs_count=8&amp;hide_border=true&amp;border_radius=12&amp;bg_color=FFFFFF&amp;title_color=0F172A&amp;text_color=334155&amp;include_all_commits=true&amp;count_private=true" />
-    <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=NgTrQuMinh&amp;layout=compact&amp;langs_count=8&amp;hide_border=true&amp;border_radius=12&amp;bg_color=FFFFFF&amp;title_color=0F172A&amp;text_color=334155&amp;include_all_commits=true&amp;count_private=true" width="49%" alt="Most used languages" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=NgTrQuMinh&amp;theme=github_dark&amp;utcOffset=7&amp;bg_color=1A1A19&amp;border_color=2E2D2A&amp;title_color=E7E5E4&amp;text_color=A8A29E&amp;icon_color=A8A29E&amp;chart_color=9A958D" />
+    <source media="(prefers-color-scheme: light)" srcset="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=NgTrQuMinh&amp;theme=github&amp;utcOffset=7&amp;bg_color=F7F6F4&amp;border_color=E7E5E2&amp;title_color=1C1917&amp;text_color=57534E&amp;icon_color=78716C&amp;chart_color=8A857E" />
+    <img src="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=NgTrQuMinh&amp;theme=github&amp;utcOffset=7&amp;bg_color=F7F6F4&amp;border_color=E7E5E2&amp;title_color=1C1917&amp;text_color=57534E&amp;icon_color=78716C&amp;chart_color=8A857E" width="49%" alt="Productive time — commits by hour (UTC+7)" />
   </picture>
+</p>
+
+<p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=NgTrQuMinh&amp;theme=tokyonight&amp;utcOffset=7" />
-    <source media="(prefers-color-scheme: light)" srcset="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=NgTrQuMinh&amp;theme=github&amp;utcOffset=7" />
-    <img src="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=NgTrQuMinh&amp;theme=github&amp;utcOffset=7" width="49%" alt="Productive time — commits by hour (UTC+7)" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com/?user=NgTrQuMinh&amp;hide_border=true&amp;background=1A1A19&amp;border=1A1A19&amp;stroke=2E2D2A&amp;ring=A8A29E&amp;fire=D6D3D1&amp;currStreakNum=F5F5F4&amp;sideNums=E7E5E4&amp;currStreakLabel=A8A29E&amp;sideLabels=A8A29E&amp;dates=78716C&amp;border_radius=12" />
+    <source media="(prefers-color-scheme: light)" srcset="https://streak-stats.demolab.com/?user=NgTrQuMinh&amp;hide_border=true&amp;background=F7F6F4&amp;border=F7F6F4&amp;stroke=E7E5E2&amp;ring=57534E&amp;fire=1C1917&amp;currStreakNum=1C1917&amp;sideNums=1C1917&amp;currStreakLabel=57534E&amp;sideLabels=57534E&amp;dates=78716C&amp;border_radius=12" />
+    <img src="https://streak-stats.demolab.com/?user=NgTrQuMinh&amp;hide_border=true&amp;background=F7F6F4&amp;border=F7F6F4&amp;stroke=E7E5E2&amp;ring=57534E&amp;fire=1C1917&amp;currStreakNum=1C1917&amp;sideNums=1C1917&amp;currStreakLabel=57534E&amp;sideLabels=57534E&amp;dates=78716C&amp;border_radius=12" width="49%" alt="GitHub contribution streak" />
   </picture>
-  <br/><br/>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com/?user=NgTrQuMinh&amp;theme=tokyonight&amp;hide_border=true&amp;background=1A1B27&amp;border=1A1B27&amp;stroke=2A2D43&amp;ring=7DCFFF&amp;fire=BB9AF7&amp;currStreakNum=E6EDF3&amp;sideNums=E6EDF3&amp;currStreakLabel=7DCFFF&amp;sideLabels=9AA5CE&amp;dates=6B7280&amp;border_radius=12" />
-    <source media="(prefers-color-scheme: light)" srcset="https://streak-stats.demolab.com/?user=NgTrQuMinh&amp;hide_border=true&amp;background=FFFFFF&amp;border=FFFFFF&amp;stroke=E2E8F0&amp;ring=0891B2&amp;fire=7C3AED&amp;currStreakNum=0F172A&amp;sideNums=0F172A&amp;currStreakLabel=0891B2&amp;sideLabels=475569&amp;dates=64748B&amp;border_radius=12" />
-    <img src="https://streak-stats.demolab.com/?user=NgTrQuMinh&amp;hide_border=true&amp;background=FFFFFF&amp;border=FFFFFF&amp;stroke=E2E8F0&amp;ring=0891B2&amp;fire=7C3AED&amp;currStreakNum=0F172A&amp;sideNums=0F172A&amp;currStreakLabel=0891B2&amp;sideLabels=475569&amp;dates=64748B&amp;border_radius=12" width="49%" alt="GitHub contribution streak" />
-  </picture>
- 
 </p>
 
 ---
