@@ -5,11 +5,9 @@
   <img src="https://img.shields.io/badge/Vietnam-UTC%2B7-22C55E?style=for-the-badge&logo=googlemaps&logoColor=white" alt="Vietnam, UTC+7" />
 </p>
 
-## Giới thiệu · About
+## About
 
-Xin chào! Mình là **Minh** ([@NgTrQuMinh](https://github.com/NgTrQuMinh)) — web developer đến từ Việt Nam. Mình luôn học hỏi công nghệ mới và thích làm việc nhóm trong những dự án thú vị.
-
-*Hi, I'm Minh — a web developer from Vietnam. I'm always learning new technologies and enjoy working in a team on interesting projects.*
+Hi! I'm **Minh** ([@NgTrQuMinh](https://github.com/NgTrQuMinh)) — a web developer from Vietnam. I'm always learning new technologies and enjoy working in a team on interesting projects.
 
 <p>
   <a href="mailto:nguyentranquangminh207@gmail.com"><img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
@@ -21,7 +19,7 @@ Xin chào! Mình là **Minh** ([@NgTrQuMinh](https://github.com/NgTrQuMinh)) —
   <a href="https://www.youtube.com/@NgTrQuMinh"><img src="https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="YouTube" /></a>
 </p>
 
-## Công nghệ · Tech Stack
+## Tech Stack
 
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css&logoColor=white)
@@ -41,7 +39,7 @@ Xin chào! Mình là **Minh** ([@NgTrQuMinh](https://github.com/NgTrQuMinh)) —
 ![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
 ![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
 
-## Thống kê · GitHub Stats
+## GitHub Stats
 
 <p align="center">
   <picture>
@@ -78,8 +76,7 @@ Xin chào! Mình là **Minh** ([@NgTrQuMinh](https://github.com/NgTrQuMinh)) —
 ---
 
 <p align="center">
-  <i>Cảm ơn bạn đã ghé qua! Cùng nhau xây dựng điều gì đó thú vị nhé.</i><br/>
-  <sub>Thanks for stopping by — let's build something great together.</sub>
+  <i>Thanks for stopping by — let's build something great together.</i>
 </p>
 
 <p align="center">
