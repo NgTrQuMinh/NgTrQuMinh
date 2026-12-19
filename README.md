@@ -1,18 +1,3 @@
-<!--
-  README cá nhân · Nguyễn Trần Quang Minh (@NgTrQuMinh)
-  - Bản chính   : README_2.md
-  - Bản upload  : README.md (nội dung giống hệt, dùng cho repo NgTrQuMinh/NgTrQuMinh)
-  - Ảnh         : assets/  ·  Hướng dẫn: HUONG_DAN_UPLOAD.md
--->
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg" />
-    <img src="assets/banner-light.svg" alt="Nguyễn Trần Quang Minh — Web Developer · React × Node.js × MongoDB/MySQL" width="100%" />
-  </picture>
-</p>
-
 <p align="center">
   <img src="https://komarev.com/ghpvc/?username=NgTrQuMinh&label=PROFILE+VIEWS&color=0EA5E9&style=for-the-badge" alt="Profile views" />
   <img src="https://img.shields.io/github/followers/NgTrQuMinh?style=for-the-badge&label=Followers&logo=github&color=7C3AED" alt="GitHub followers" />
@@ -22,14 +7,9 @@
 
 ## Giới thiệu · About
 
-Xin chào! Mình là **Minh** ([@NgTrQuMinh](https://github.com/NgTrQuMinh)) — web developer đến từ Việt Nam. Mình thích biến ý tưởng thành những sản phẩm web hoàn chỉnh: từ giao diện React mượt mà đến API Node.js và cơ sở dữ liệu phía sau. Mình luôn học hỏi công nghệ mới và thích làm việc nhóm trong những dự án thú vị.
+Xin chào! Mình là **Minh** ([@NgTrQuMinh](https://github.com/NgTrQuMinh)) — web developer đến từ Việt Nam. Mình luôn học hỏi công nghệ mới và thích làm việc nhóm trong những dự án thú vị.
 
-*Hi, I'm Minh — a web developer from Vietnam. I enjoy turning ideas into complete web products, from smooth React interfaces to Node.js APIs and the databases behind them. I'm always learning new technologies and love collaborating on exciting projects.*
-
-- 🚀 **Hiện tại · Now:** xây dựng dự án full-stack với **React, Express, MongoDB & MySQL**; tìm hiểu sâu hơn về **TypeScript, Next.js và Python**.
-- 🤝 **Hợp tác · Collaborate:** luôn sẵn sàng cho những dự án web thú vị — nhắn mình qua [email](mailto:nguyentranquangminh207@gmail.com) hoặc [LinkedIn](https://www.linkedin.com/in/ng-tr-quang-minh-40b02b415).
-
-## Kết nối · Connect
+*Hi, I'm Minh — a web developer from Vietnam. I'm always learning new technologies and enjoy working in a team on interesting projects.*
 
 <p>
   <a href="mailto:nguyentranquangminh207@gmail.com"><img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
@@ -43,96 +23,23 @@ Xin chào! Mình là **Minh** ([@NgTrQuMinh](https://github.com/NgTrQuMinh)) —
 
 ## Công nghệ · Tech Stack
 
-**Ngôn ngữ · Languages**  
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
 ![PHP](https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-
-**Frontend**  
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)<br/>
 ![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
 ![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
-
-**Backend**  
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)<br/>
 ![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
 ![Express](https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white)
-![EJS](https://img.shields.io/badge/EJS-B4CA65?style=for-the-badge&logo=ejs&logoColor=black)
-
-**Dữ liệu & Công cụ · Data & Tools**  
 ![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
 ![Mongoose](https://img.shields.io/badge/Mongoose-880000?style=for-the-badge&logo=mongoose&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)<br/>
 ![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
 ![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
-
-## Dự án nổi bật · Featured Projects
-
-<p align="center">
-  <i>Từ giao diện đến API và cơ sở dữ liệu — vài dự án mình tâm đắc nhất.</i><br/>
-  <sub>From interfaces to APIs and databases — a few projects I'm proud of.</sub>
-</p>
-
-<p align="center">
-  <a href="https://github.com/NgTrQuMinh/IntroductoryWeb">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/projects/introductoryweb-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="assets/projects/introductoryweb-light.svg" />
-      <img src="assets/projects/introductoryweb-light.svg" width="49%" alt="IntroductoryWeb — Website cà phê Nhà Gỗ: React 19, Tailwind CSS 4, Express, MongoDB" />
-    </picture>
-  </a>
-  <a href="https://github.com/NgTrQuMinh/Student-Management-System">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/projects/student-management-system-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="assets/projects/student-management-system-light.svg" />
-      <img src="assets/projects/student-management-system-light.svg" width="49%" alt="Student-Management-System — REST API quản lý sinh viên với Express 5, MongoDB, JWT, Zod và Jest" />
-    </picture>
-  </a>
-  <br/><br/>
-  <a href="https://github.com/NgTrQuMinh/AOV_Hub">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/projects/aov-hub-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="assets/projects/aov-hub-light.svg" />
-      <img src="assets/projects/aov-hub-light.svg" width="49%" alt="AOV_Hub — tra cứu tướng, trang bị, build đề xuất và bài viết cộng đồng cho Arena of Valor" />
-    </picture>
-  </a>
-  <a href="https://github.com/NgTrQuMinh/Student-Management-mysql2">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/projects/student-management-mysql2-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="assets/projects/student-management-mysql2-light.svg" />
-      <img src="assets/projects/student-management-mysql2-light.svg" width="49%" alt="Student-Management-mysql2 — REST API quản lý sinh viên với Express, MySQL, JWT, Joi" />
-    </picture>
-  </a>
-</p>
-
-<p align="center">
-  <a href="https://github.com/NgTrQuMinh?tab=repositories"><b>Xem tất cả repositories →</b></a><br/>
-  <sub>More projects: <a href="https://github.com/NgTrQuMinh/TodoList-mysql12">TodoList-mysql12</a> · <a href="https://github.com/NgTrQuMinh/TodoList-mongoese">TodoList-mongoese</a> · <a href="https://github.com/NgTrQuMinh/Fpt-nodejs-mongoese">Fpt-nodejs-mongoese</a> · <a href="https://github.com/NgTrQuMinh/mvc-nodejs">mvc-nodejs</a></sub>
-</p>
-
-## Đang nghe · Listening
-
-<p align="center">
-  <i>Mình thường mở nhạc khi code — đây là những gì đang phát gần đây.</i><br/>
-  <sub>Usually coding with music on — here's what I've been listening to lately.</sub>
-</p>
-
-<p align="center">
-  <a href="https://listenbrainz.org/user/NgTrQuMinh/">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/listenbrainz-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="assets/listenbrainz-light.svg" />
-      <img src="assets/listenbrainz-light.svg" width="440" alt="ListenBrainz — Recently played của NgTrQuMinh" />
-    </picture>
-  </a>
-</p>
-
-<p align="center">
-  <sub><a href="https://listenbrainz.org/user/NgTrQuMinh/">listenbrainz.org/user/NgTrQuMinh</a> · tự động cập nhật qua GitHub Actions · auto-updated via GitHub Actions</sub>
-</p>
 
 ## Thống kê · GitHub Stats
 
