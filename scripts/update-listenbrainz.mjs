@@ -26,6 +26,42 @@ const OUT_DIR = process.env.OUTPUT_DIR
   ? path.resolve(process.env.OUTPUT_DIR)
   : path.join(ROOT, 'assets');
 
+// Timeout mỗi lần gọi API ListenBrainz: 20 giây.
+const LISTENS_TIMEOUT_MS = 20000;
+// Timeout mỗi lần tải ảnh bìa: 10 giây.
+const COVER_TIMEOUT_MS = 10000;
+// Số lần thử tối đa cho mỗi request (lần đầu + 2 lần thử lại).
+const MAX_ATTEMPTS = 3;
+// Thời gian nghỉ (ms) trước lần thử lại thứ 2 và thứ 3: 2s rồi 5s.
+const RETRY_DELAYS_MS = [2000, 5000];
+
+// Hàm chờ đơn giản dùng giữa các lần thử lại.
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+// Gọi fetch có retry: thử tối đa 3 lần, nghỉ 2s rồi 5s; lỗi mạng, timeout, HTTP không ok đều thử lại.
+async function fetchWithRetry(url, { headers, timeoutMs = LISTENS_TIMEOUT_MS } = {}) {
+  // Lưu lỗi của lần thử gần nhất để ném ra nếu cả 3 lần đều thất bại.
+  let lastError;
+  // Lặp tối đa MAX_ATTEMPTS lần (attempt = 0, 1, 2).
+  for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt += 1) {
+    // Nếu không phải lần đầu thì nghỉ 2s (attempt 1) hoặc 5s (attempt 2) trước khi thử lại.
+    if (attempt > 0) await sleep(RETRY_DELAYS_MS[attempt - 1]);
+    try {
+      // Gửi request kèm header và timeout riêng cho từng lần thử.
+      const res = await fetch(url, { headers, signal: AbortSignal.timeout(timeoutMs) });
+      // Server trả về 2xx thì dùng kết quả này luôn.
+      if (res.ok) return res;
+      // HTTP không ok (4xx/5xx) cũng coi là lỗi để lần sau thử lại.
+      lastError = new Error(`HTTP ${res.status}`);
+    } catch (error) {
+      // Lỗi mạng hoặc timeout: ghi lại rồi để lần sau thử lại.
+      lastError = error;
+    }
+  }
+  // Cả 3 lần đều thất bại thì ném lỗi cuối cùng ra ngoài.
+  throw lastError;
+}
+
 const SANS = "'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif";
 const MONO = "'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace";
 
@@ -98,39 +134,54 @@ const themes = {
 /* ------------------------------------------------------------------ */
 
 async function fetchListens() {
+  // URL API lấy các bản ghi nghe gần nhất của user.
   const url = `https://api.listenbrainz.org/1/user/${encodeURIComponent(USERNAME)}/listens?count=${LIMIT}`;
-  const res = await fetch(url, {
-    headers: {
-      'User-Agent': 'NgTrQuMinh-GitHub-Profile-Card/1.0 (+https://github.com/NgTrQuMinh)',
-      Accept: 'application/json',
-    },
-    signal: AbortSignal.timeout(15000),
-  });
-  if (!res.ok) {
-    throw new Error(`ListenBrainz API trả về HTTP ${res.status} cho user "${USERNAME}"`);
+  // Gọi API có retry: tối đa 3 lần, mỗi lần chờ tối đa 20 giây.
+  let res;
+  try {
+    res = await fetchWithRetry(url, {
+      headers: {
+        'User-Agent': 'NgTrQuMinh-GitHub-Profile-Card/1.0 (+https://github.com/NgTrQuMinh)',
+        Accept: 'application/json',
+      },
+      timeoutMs: LISTENS_TIMEOUT_MS,
+    });
+  } catch (error) {
+    // Cả 3 lần đều lỗi thì ném lỗi để main() đặt process.exitCode = 1 (không ghi SVG, không push).
+    throw new Error(`ListenBrainz API lỗi sau ${MAX_ATTEMPTS} lần thử cho user "${USERNAME}": ${error?.message || error}`);
   }
+  // Đọc body JSON của phản hồi.
   const json = await res.json();
+  // Chỉ lấy tối đa LIMIT bản ghi nghe gần nhất.
   return Array.isArray(json?.payload?.listens) ? json.payload.listens.slice(0, LIMIT) : [];
 }
 
-async function fetchImageAsDataUri(url, timeoutMs = 8000) {
+// Tải ảnh bìa và chuyển thành data URI base64; có retry, mỗi lần timeout 10 giây.
+async function fetchImageAsDataUri(url, timeoutMs = COVER_TIMEOUT_MS) {
+  // Thử tải ảnh; nếu cả 3 lần đều lỗi thì trả null để dùng ô nhạc thay thế, không làm fail cả run.
   try {
-    const res = await fetch(url, {
-      redirect: 'follow',
+    // Gọi fetch có retry (lỗi mạng, timeout, HTTP không ok đều thử lại).
+    const res = await fetchWithRetry(url, {
       headers: {
         'User-Agent': 'NgTrQuMinh-GitHub-Profile-Card/1.0 (+https://github.com/NgTrQuMinh)',
         Accept: 'image/*',
       },
-      signal: AbortSignal.timeout(timeoutMs),
+      timeoutMs,
     });
-    if (!res.ok) return null;
+    // Lấy content-type thực tế của ảnh (bỏ phần tham số nếu có).
     const type = (res.headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
+    // Không phải ảnh thì bỏ qua.
     if (!type.startsWith('image/')) return null;
+    // Đọc toàn bộ dữ liệu ảnh.
     const buffer = Buffer.from(await res.arrayBuffer());
+    // Ảnh quá nhỏ (lỗi) hoặc quá lớn (> 2.5MB) thì bỏ qua.
     if (buffer.length < 600 || buffer.length > 2_500_000) return null;
+    // Chuẩn hoá MIME: PNG giữ nguyên, còn lại coi là JPEG.
     const mime = type === 'image/png' ? 'image/png' : 'image/jpeg';
+    // Trả về data URI base64 để nhúng thẳng vào SVG.
     return { mime, base64: buffer.toString('base64') };
   } catch {
+    // Lỗi sau khi đã retry → trả null (thẻ vẫn vẽ được với ô nhạc thay thế).
     return null;
   }
 }
