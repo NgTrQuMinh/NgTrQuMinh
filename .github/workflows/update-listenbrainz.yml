@@ -16,6 +16,7 @@ concurrency:
 jobs:
   update-card:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -30,14 +31,35 @@ jobs:
           LISTENBRAINZ_USERNAME: NgTrQuMinh
         run: node scripts/update-listenbrainz.mjs
 
-      - name: Commit updated cards
+      # Nhánh "listenbrainz-card" là orphan: chỉ có 2 file SVG ở thư mục gốc.
+      # Mỗi lần đẩy đều thay thế commit cũ bằng đúng 1 commit mới → lịch sử không phình ra.
+      # Workflow không bao giờ ghi vào main.
+      - name: Publish card branch (always 1 commit)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if git diff --quiet -- assets/listenbrainz-dark.svg assets/listenbrainz-light.svg; then
-            echo "No changes to commit."
-            exit 0
-          fi
+          set -euo pipefail
+
+          CARD_DIR="$(mktemp -d)"
+          cp assets/listenbrainz-dark.svg assets/listenbrainz-light.svg "$CARD_DIR/"
+
+          cd "$CARD_DIR"
+          git init -q -b listenbrainz-card
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/listenbrainz-dark.svg assets/listenbrainz-light.svg
-          git commit -m "chore: update ListenBrainz card"
-          git push
+          git add -A
+          git commit -q -m "chore: update ListenBrainz card"
+
+          git remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+
+          NEW_TREE="$(git rev-parse 'HEAD^{tree}')"
+          if git fetch -q --depth=1 origin listenbrainz-card 2>/dev/null; then
+            OLD_TREE="$(git rev-parse 'FETCH_HEAD^{tree}')"
+            if [ "$NEW_TREE" = "$OLD_TREE" ]; then
+              echo "Card unchanged — nothing to publish."
+              exit 0
+            fi
+          fi
+
+          git push -q --force origin HEAD:refs/heads/listenbrainz-card
+          echo "Published listenbrainz-card (1 commit: $(git rev-parse --short HEAD))."

@@ -1,7 +1,7 @@
 /**
  * Lấy 5 bản ghi nghe gần nhất trên ListenBrainz và vẽ 2 thẻ SVG (dark / light):
- *   assets/listenbrainz-dark.svg
- *   assets/listenbrainz-light.svg
+ *   listenbrainz-dark.svg
+ *   listenbrainz-light.svg
  *
  * Chạy thủ công:
  *   node scripts/update-listenbrainz.mjs
@@ -10,8 +10,9 @@
  *   LISTENBRAINZ_USERNAME  mặc định: NgTrQuMinh
  *   OUTPUT_DIR             mặc định: <project>/assets
  *
- * GitHub Action ".github/workflows/update-listenbrainz.yml" sẽ tự chạy script này
- * mỗi 30 phút và commit ảnh mới nếu có thay đổi.
+ * GitHub Action ".github/workflows/update-listenbrainz.yml" chạy script này mỗi 30 phút
+ * rồi đẩy 2 file SVG lên nhánh "listenbrainz-card" (nhánh orphan, luôn đúng 1 commit).
+ * Nhánh main không bao giờ bị workflow ghi vào.
  */
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -54,40 +55,40 @@ function relativeTime(unixSeconds, nowMs) {
   return `${day}/${month}`;
 }
 
-// Bảng màu "xám than" (warm charcoal / stone) — đồng bộ với các thẻ GitHub Stats.
+// Bảng màu gốc của GitHub (dark / light) — để thẻ hoà vào đúng nền trang profile.
 const themes = {
   dark: {
     key: 'dark',
-    bgA: '#1A1A19',
-    bgB: '#121211',
-    border: '#E7E5E4',
-    borderOpacity: 0.12,
-    dots: '#E7E5E4',
-    dotsOpacity: 0.035,
-    ink: '#E7E5E4',
-    inkSoft: '#A8A29E',
-    inkMuted: '#78716C',
-    accent: '#9A958D',
-    accent2: '#6B6761',
-    divider: '#E7E5E4',
-    dividerOpacity: 0.08,
-    glowOpacity: 0.12,
+    bgA: '#161B22',
+    bgB: '#0D1117',
+    border: '#30363D',
+    borderOpacity: 1,
+    dots: '#E6EDF3',
+    dotsOpacity: 0.03,
+    ink: '#E6EDF3',
+    inkSoft: '#8B949E',
+    inkMuted: '#6E7681',
+    accent: '#58A6FF',
+    accent2: '#1F6FEB',
+    divider: '#30363D',
+    dividerOpacity: 0.85,
+    glowOpacity: 0.16,
   },
   light: {
     key: 'light',
-    bgA: '#F7F6F4',
-    bgB: '#EFEDE9',
-    border: '#1C1917',
-    borderOpacity: 0.1,
-    dots: '#1C1917',
-    dotsOpacity: 0.035,
-    ink: '#1C1917',
-    inkSoft: '#57534E',
-    inkMuted: '#78716C',
-    accent: '#57534E',
-    accent2: '#78716C',
-    divider: '#1C1917',
-    dividerOpacity: 0.08,
+    bgA: '#FFFFFF',
+    bgB: '#F6F8FA',
+    border: '#D0D7DE',
+    borderOpacity: 1,
+    dots: '#1F2328',
+    dotsOpacity: 0.03,
+    ink: '#1F2328',
+    inkSoft: '#656D76',
+    inkMuted: '#6E7781',
+    accent: '#0969DA',
+    accent2: '#218BFF',
+    divider: '#D0D7DE',
+    dividerOpacity: 0.9,
     glowOpacity: 0.06,
   },
 };
@@ -162,7 +163,7 @@ async function findCover(listen, cache) {
 /*  SVG                                                                */
 /* ------------------------------------------------------------------ */
 
-function header(t, id, label) {
+function header(t, label) {
   return `    <!-- Header -->
     <g>
       <rect x="22" y="21" width="4" height="12" rx="2" fill="${t.accent2}" fill-opacity="0.8"/>
@@ -172,11 +173,10 @@ function header(t, id, label) {
       <text x="55" y="32.5" font-family="${SANS}" font-size="15.5" font-weight="700" fill="${t.ink}">ListenBrainz</text>
       <text x="418" y="32" text-anchor="end" font-family="${MONO}" font-size="10.2" font-weight="600" letter-spacing="1.3" fill="${t.inkMuted}">${esc(label)}</text>
       <line x1="22" y1="48" x2="418" y2="48" stroke="${t.divider}" stroke-opacity="${t.dividerOpacity}" stroke-width="1"/>
-      ${id ? '' : ''}
     </g>`;
 }
 
-function buildCard(t, listens, nowMs) {
+function buildCard(t, listens) {
   const id = `lb-${t.key}`;
   const W = 440;
   const H = listens.length === 0 ? 158 : 344;
@@ -212,7 +212,7 @@ ${defs}
     <rect x="0" y="0" width="${W}" height="${H}" fill="url(#${id}-glow)"/>
     <rect x="0" y="0" width="${W}" height="${H}" fill="url(#${id}-dots)"/>
 
-${header(t, id, 'RECENTLY PLAYED')}
+${header(t, 'RECENTLY PLAYED')}
 
 ${inner}
   </g>
@@ -296,9 +296,11 @@ async function main() {
 
   await mkdir(OUT_DIR, { recursive: true });
   for (const [key, theme] of Object.entries(themes)) {
+    const svg = buildCard(theme, listens);
     const file = path.join(OUT_DIR, `listenbrainz-${key}.svg`);
-    await writeFile(file, buildCard(theme, listens, nowMs), 'utf8');
-    console.log(`[ListenBrainz] Đã ghi ${path.relative(ROOT, file)} (${listens.length} bài, ${Math.round(Buffer.byteLength(buildCard(theme, listens, nowMs)) / 1024)} KB)`);
+    await writeFile(file, svg, 'utf8');
+    const kb = (Buffer.byteLength(svg) / 1024).toFixed(1);
+    console.log(`[ListenBrainz] Đã ghi ${path.relative(ROOT, file)} (${listens.length} bài, ${kb} KB)`);
   }
   if (listens.length === 0) {
     console.log('[ListenBrainz] Tài khoản chưa có bản ghi nghe nào — đã tạo thẻ trạng thái chờ (không lỗi ảnh).');
