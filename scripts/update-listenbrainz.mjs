@@ -26,6 +26,9 @@ const OUT_DIR = process.env.OUTPUT_DIR
   ? path.resolve(process.env.OUTPUT_DIR)
   : path.join(ROOT, 'assets');
 
+// File ghi dấu vân tay của bài đang hiển thị (tên bài + nghệ sĩ) để bước publish của workflow so sánh.
+const TRACK_FILE = path.join(OUT_DIR, 'listenbrainz-track.txt');
+
 // Timeout mỗi lần gọi API ListenBrainz: 20 giây.
 const LISTENS_TIMEOUT_MS = 20000;
 // Timeout mỗi lần tải ảnh bìa: 10 giây.
@@ -77,6 +80,9 @@ const truncate = (text, max) => {
   if (str.length <= max) return str;
   return str.slice(0, Math.max(1, max - 1)).trimEnd() + '…';
 };
+
+// Chuẩn hoá text về 1 dòng: gộp khoảng trắng/xuống dòng thành 1 dấu cách, bỏ khoảng trắng đầu/cuối.
+const oneLine = (value) => String(value ?? '').replace(/\s+/g, ' ').trim();
 
 function relativeTime(unixSeconds, nowMs) {
   const diff = Math.max(0, Math.floor(nowMs / 1000) - Number(unixSeconds || 0));
@@ -353,6 +359,16 @@ async function main() {
     const kb = (Buffer.byteLength(svg) / 1024).toFixed(1);
     console.log(`[ListenBrainz] Đã ghi ${path.relative(ROOT, file)} (${listens.length} bài, ${kb} KB)`);
   }
+  // Dấu vân tay = tên bài + nghệ sĩ của bài đang hiển thị (bài nghe gần nhất, listens[0]); không dùng MBID vì có thể trống.
+  const newest = listens[0];
+  // Chưa có bài nào thì dùng nhãn cố định để nội dung file không đổi qua các lần chạy.
+  const fingerprintLine = newest
+    ? `track: ${oneLine(newest.title) || 'Unknown track'} - ${oneLine(newest.artist) || 'Unknown artist'}`
+    : 'track: (none)';
+  // Ghi dấu vân tay ra file để bước publish của workflow đọc và so sánh.
+  await writeFile(TRACK_FILE, `${fingerprintLine}\n`, 'utf8');
+  // In ra log để dễ theo dõi trong GitHub Actions.
+  console.log(`[ListenBrainz] Dấu vân tay bài đang hiển thị: ${fingerprintLine}`);
   if (listens.length === 0) {
     console.log('[ListenBrainz] Tài khoản chưa có bản ghi nghe nào — đã tạo thẻ trạng thái chờ (không lỗi ảnh).');
   }

@@ -32,7 +32,9 @@ jobs:
         run: node scripts/update-listenbrainz.mjs
 
       # Nhánh "listenbrainz-card" chỉ chứa 2 file SVG ở thư mục gốc.
-      # Mỗi lần chạy: thêm 1 commit thường lên đầu nhánh (không orphan), rồi dọn lịch sử
+      # Chỉ commit khi bài đang hiển thị đổi (so dấu vân tay "track: tên bài - nghệ sĩ" với
+      # message commit đầu nhánh); bài giống thì bỏ qua dù nhãn "Xh ago" trong SVG có đổi.
+      # Mỗi lần commit: thêm 1 commit thường lên đầu nhánh (không orphan), rồi dọn lịch sử
       # cũ hơn 30 ngày (biến commit cũ nhất còn trong hạn thành commit gốc mới, giữ nguyên tree).
       # Luôn push bằng --force-with-lease; workflow không bao giờ ghi vào main.
       - name: Publish card branch (30-day history)
@@ -59,21 +61,33 @@ jobs:
             git checkout -q -B "$BRANCH" "$BASE_SHA"
           fi
 
-          # 2) Đặt 2 file SVG mới vào gốc nhánh và so cây với đầu nhánh hiện có
+          # 2) Đọc dấu vân tay bài đang hiển thị do script ghi ra (tên bài + nghệ sĩ)
+          TRACK_FILE="$ASSETS_DIR/listenbrainz-track.txt"
+          if [ ! -s "$TRACK_FILE" ]; then
+            echo "Missing track fingerprint file: $TRACK_FILE" >&2
+            exit 1
+          fi
+          TRACK_LINE="$(tr -d '\r' < "$TRACK_FILE" | head -n 1)"
+
+          # 3) So dấu vân tay với dòng "track: ..." trong message commit đầu nhánh:
+          #    - Giống nhau: bài không đổi → không commit, kể cả khi nhãn thời gian trong SVG khác.
+          #    - Khác nhau, hoặc commit cũ không có dòng "track:": coi là khác → thêm commit.
+          if [ -n "$BASE_SHA" ]; then
+            BASE_TRACK_LINE="$(git show -s --format=%B "$BASE_SHA" | grep -m 1 '^track: ' || true)"
+            if [ -n "$BASE_TRACK_LINE" ] && [ "$BASE_TRACK_LINE" = "$TRACK_LINE" ]; then
+              echo "Track unchanged — nothing to publish."
+              exit 0
+            fi
+          fi
+
+          # 4) Đặt 2 file SVG mới vào gốc nhánh và thêm 1 commit thường (không orphan)
+          #    Message ghi kèm dòng "track: <tên bài> - <nghệ sĩ>" để lần sau so sánh.
           cp "$ASSETS_DIR/listenbrainz-dark.svg" listenbrainz-dark.svg
           cp "$ASSETS_DIR/listenbrainz-light.svg" listenbrainz-light.svg
           git add -A
-          NEW_TREE="$(git write-tree)"
+          git commit -q --allow-empty -m "chore: update ListenBrainz card" -m "$TRACK_LINE"
 
-          if [ -n "$BASE_SHA" ] && [ "$NEW_TREE" = "$(git rev-parse "$BASE_SHA^{tree}")" ]; then
-            echo "Card unchanged — nothing to publish."
-            exit 0
-          fi
-
-          # 3) Thêm 1 commit thường (không orphan) lên đầu nhánh
-          git commit -q -m "chore: update ListenBrainz card"
-
-          # 4) Dọn lịch sử cũ hơn 30 ngày: tìm commit cũ nhất còn trong hạn, biến nó thành
+          # 5) Dọn lịch sử cũ hơn 30 ngày: tìm commit cũ nhất còn trong hạn, biến nó thành
           #    commit gốc mới (giữ nguyên tree) rồi replay các commit sau lên trên.
           #    Nếu bước này lỗi thì bỏ qua, vẫn push commit mới — không làm mất bản thẻ mới nhất.
           prune_30_days() {
@@ -144,7 +158,7 @@ jobs:
             echo "Prune step failed — skipping prune, keeping full history."
           fi
 
-          # 5) Push bằng --force-with-lease (chỉ ghi đè nếu remote vẫn đúng BASE_SHA đã fetch)
+          # 6) Push bằng --force-with-lease (chỉ ghi đè nếu remote vẫn đúng BASE_SHA đã fetch)
           if [ -n "$BASE_SHA" ]; then
             git push -q --force-with-lease="refs/heads/$BRANCH:$BASE_SHA" origin "HEAD:refs/heads/$BRANCH"
           else
