@@ -34,13 +34,11 @@
 ## 🎧 Now Playing
 
 <p align="center">
-  <a href="https://listenbrainz.org/user/NgTrQuMinh/">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="assets/listenbrainz-dark.svg" />
       <source media="(prefers-color-scheme: light)" srcset="assets/listenbrainz-light.svg" />
       <img src="assets/listenbrainz-light.svg" width="440" alt="ListenBrainz — recently played tracks by NgTrQuMinh" />
     </picture>
-  </a>
 </p>
 
 ---

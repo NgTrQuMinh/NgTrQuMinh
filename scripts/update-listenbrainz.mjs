@@ -192,28 +192,72 @@ async function fetchImageAsDataUri(url, timeoutMs = COVER_TIMEOUT_MS) {
   }
 }
 
-async function findCover(listen, cache) {
-  const meta = listen?.track_metadata || {};
-  const mapping = meta.mbid_mapping || {};
-  const additional = meta.additional_info || {};
-  const candidates = [];
-
-  const releaseMbid = mapping.release_mbid || additional.release_mbid;
-  const groupMbid = mapping.release_group_mbid || additional.release_group_mbid;
-  if (releaseMbid) candidates.push({ key: `release:${releaseMbid}`, url: `https://coverartarchive.org/release/${releaseMbid}/front-250` });
-  if (groupMbid) candidates.push({ key: `group:${groupMbid}`, url: `https://coverartarchive.org/release-group/${groupMbid}/front-250` });
-
-  for (const candidate of candidates) {
-    if (cache.has(candidate.key)) {
-      const cached = cache.get(candidate.key);
-      if (cached) return cached;
-      continue;
-    }
-    const cover = await fetchImageAsDataUri(candidate.url);
-    cache.set(candidate.key, cover);
-    if (cover) return cover;
+// Gọi API trả JSON; nếu lỗi thì trả null để chuyển sang nguồn ảnh khác.
+async function fetchJson(url) {
+  try { // Bắt lỗi mạng và lỗi HTTP
+    const res = await fetchWithRetry(url, { // Gọi API có thử lại
+      headers: { 'User-Agent': 'NgTrQuMinh-GitHub-Profile-Card/1.0 (+https://github.com/NgTrQuMinh)' }, // Tên ứng dụng gọi API
+      timeoutMs: COVER_TIMEOUT_MS, // Chờ tối đa 10 giây
+    }); // Kết thúc request
+    return await res.json(); // Đọc dữ liệu JSON
+  } catch { // Khi có lỗi
+    return null; // Coi như không có dữ liệu
   }
-  return null;
+}
+
+// Chuẩn hoá chữ để so sánh tên bài và nghệ sĩ.
+const normalize = (value) =>
+  String(value ?? '') // Ép về chuỗi
+    .toLowerCase() // Chuyển chữ thường
+    .replace(/\(.*?\)|\[.*?\]| - .*$/g, '') // Bỏ phần phụ như (…), […], " - Acoustic"
+    .replace(/[^\p{L}\p{N}]+/gu, ''); // Chỉ giữ chữ và số
+
+// Tạo địa chỉ ảnh từ dữ liệu Cover Art Archive.
+function caaUrls(info = {}) {
+  const urls = []; // Danh sách địa chỉ ảnh
+  if (info.caa_release_mbid && info.caa_id) urls.push(`https://coverartarchive.org/release/${info.caa_release_mbid}/${info.caa_id}-250.jpg`); // Ảnh mà ListenBrainz đã chọn
+  if (info.release_mbid) urls.push(`https://coverartarchive.org/release/${info.release_mbid}/front-250`); // Ảnh theo album
+  if (info.release_group_mbid) urls.push(`https://coverartarchive.org/release-group/${info.release_group_mbid}/front-250`); // Ảnh theo nhóm album
+  return urls; // Trả về danh sách
+}
+
+// Lần lượt trả về các địa chỉ ảnh, chỉ gọi nguồn sau khi nguồn trước không có ảnh.
+async function* coverUrls(meta) {
+  const mapping = meta.mbid_mapping || {}; // Dữ liệu ghép bài của ListenBrainz
+  const additional = meta.additional_info || {}; // Thông tin từ trình phát nhạc
+  const title = meta.track_name || ''; // Tên bài
+  const artist = meta.artist_name || ''; // Tên nghệ sĩ
+
+  yield* caaUrls({ ...additional, ...mapping }); // Nguồn 1: dữ liệu có sẵn trong lượt nghe
+
+  const query = new URLSearchParams({ artist_name: artist, recording_name: title, metadata: 'true', inc: 'release' }); // Tham số tra cứu
+  const found = await fetchJson(`https://api.listenbrainz.org/1/metadata/lookup/?${query}`); // Nguồn 2: tra cứu ListenBrainz
+  if (found) yield* caaUrls({ release_mbid: found.release_mbid, ...found.metadata?.release }); // Ảnh từ kết quả tra cứu
+
+  const link = [additional.spotify_id, additional.origin_url].find((u) => /^https:\/\/(open\.spotify\.com|soundcloud\.com)\//.test(u || '')); // Tìm link Spotify hoặc SoundCloud
+  if (link) { // Nguồn 3: ảnh từ nơi đã phát bài
+    const host = link.includes('spotify') ? 'https://open.spotify.com/oembed?' : 'https://soundcloud.com/oembed?format=json&'; // Chọn dịch vụ
+    const data = await fetchJson(`${host}url=${encodeURIComponent(link)}`); // Lấy thông tin bài
+    if (data?.thumbnail_url) yield data.thumbnail_url; // Trả về ảnh nhỏ
+  }
+
+  const term = new URLSearchParams({ term: `${artist} ${title}`, entity: 'song', limit: '5' }); // Từ khoá tìm kiếm
+  const itunes = await fetchJson(`https://itunes.apple.com/search?${term}`); // Nguồn 4: tìm trên iTunes
+  const hit = itunes?.results?.find((r) => { // Chọn kết quả khớp
+    const a = normalize(r.artistName); // Nghệ sĩ của kết quả
+    const b = normalize(artist); // Nghệ sĩ cần tìm
+    return a && b && (a.includes(b) || b.includes(a)) && normalize(r.trackName) === normalize(title); // Phải đúng cả nghệ sĩ và tên bài
+  });
+  if (hit?.artworkUrl100) yield hit.artworkUrl100.replace('100x100', '250x250'); // Lấy ảnh cỡ 250px
+}
+
+async function findCover(listen, cache) {
+  for await (const url of coverUrls(listen?.track_metadata || {})) { // Thử từng địa chỉ ảnh
+    if (!cache.has(url)) cache.set(url, fetchImageAsDataUri(url)); // Mỗi ảnh chỉ tải một lần
+    const cover = await cache.get(url); // Chờ kết quả tải
+    if (cover) return cover; // Có ảnh thì dùng luôn
+  }
+  return null; // Không nguồn nào có ảnh
 }
 
 /* ------------------------------------------------------------------ */
