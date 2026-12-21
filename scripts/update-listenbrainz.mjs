@@ -11,7 +11,8 @@
  *   OUTPUT_DIR             mặc định: <project>/assets
  *
  * GitHub Action ".github/workflows/update-listenbrainz.yml" chạy script này mỗi 30 phút
- * rồi đẩy 2 file SVG lên nhánh "listenbrainz-card" (nhánh orphan, luôn đúng 1 commit).
+ * rồi đẩy 2 file SVG lên nhánh "listenbrainz-card". Workflow chỉ thêm commit khi bài đang
+ * hiển thị đổi (so dòng "track: ..." từ file listenbrainz-track.txt) và giữ lịch sử 30 ngày gần nhất.
  * Nhánh main không bao giờ bị workflow ghi vào.
  */
 import { mkdir, writeFile } from 'node:fs/promises';
