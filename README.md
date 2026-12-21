@@ -13,7 +13,6 @@
 <a href="https://www.facebook.com/NgTrQuMinh"><img src="https://img.shields.io/badge/Facebook-161b22?style=flat-square&logo=facebook&logoColor=white" alt="Facebook" /></a>
 <a href="https://www.youtube.com/@NgTrQuMinh"><img src="https://img.shields.io/badge/YouTube-161b22?style=flat-square&logo=youtube&logoColor=white" alt="YouTube" /></a>
 
-
 </div>
 
 ## 🛠️ Tech Stack
