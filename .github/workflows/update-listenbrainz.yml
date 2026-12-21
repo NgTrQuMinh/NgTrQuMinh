@@ -1,65 +1,59 @@
-name: Update ListenBrainz card
+name: Update ListenBrainz card # Tên workflow
 
-on:
-  schedule:
+on: # Các sự kiện kích hoạt
+  schedule: # Chạy theo lịch
     # Mỗi 30 phút (giờ UTC). GitHub có thể trễ vài phút khi hệ thống đông.
-    - cron: "*/30 * * * *"
-  workflow_dispatch:
+    - cron: "*/30 * * * *" # Biểu thức lịch: 30 phút một lần
+  workflow_dispatch: # Cho phép chạy bằng tay
 
-permissions:
-  contents: write
+permissions: # Quyền của workflow
+  contents: write # Cho phép ghi vào kho
 
-# Dùng chung nhóm với workflow Metrics để hai bên không ghi vào main cùng lúc.
-concurrency:
-  group: main-commits
-  cancel-in-progress: false
+concurrency: # Giới hạn chạy đồng thời
+  group: main-commits # Tên nhóm
+  cancel-in-progress: false # Không hủy lượt đang chạy
 
-jobs:
-  update-card:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - name: Checkout main
-        uses: actions/checkout@v4
-        with:
-          ref: main
+jobs: # Danh sách công việc
+  update-card: # Công việc cập nhật thẻ nhạc
+    runs-on: ubuntu-latest # Máy chạy Ubuntu
+    timeout-minutes: 5 # Tối đa 5 phút
+    steps: # Các bước thực hiện
+      - name: Checkout main # Tải mã nguồn
+        uses: actions/checkout@v4 # Action tải kho
+        with: # Tham số
+          ref: main # Lấy nhánh main
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
+      - name: Setup Node.js # Cài Node.js
+        uses: actions/setup-node@v4 # Action cài Node
+        with: # Tham số
+          node-version: 22 # Phiên bản 22
 
-      - name: Generate ListenBrainz SVG cards
-        env:
-          LISTENBRAINZ_USERNAME: NgTrQuMinh
-        run: node scripts/update-listenbrainz.mjs
+      - name: Generate ListenBrainz SVG cards # Tạo ảnh SVG
+        env: # Biến môi trường
+          LISTENBRAINZ_USERNAME: NgTrQuMinh # Tên tài khoản ListenBrainz
+        run: node scripts/update-listenbrainz.mjs # Chạy script tạo ảnh
 
-      # Commit thẳng vào main, chỉ khi bài đang hiển thị đổi:
-      # so file assets/listenbrainz-track.txt (dấu vân tay "track: tên bài - nghệ sĩ") với bản đã commit.
-      # Bài giống thì bỏ qua dù nhãn "Xh ago" trong SVG có đổi.
-      - name: Commit card to main
-        run: |
-          set -euo pipefail
+      - name: Commit card to main # Lưu ảnh vào kho
+        run: | # Các lệnh shell
+          set -euo pipefail # Dừng ngay khi có lỗi
 
-          TRACK_FILE="assets/listenbrainz-track.txt"
-          if [ ! -s "$TRACK_FILE" ]; then
-            echo "Missing track fingerprint file: $TRACK_FILE" >&2
-            exit 1
-          fi
+          TRACK_FILE="assets/listenbrainz-track.txt" # File ghi bài đang hiển thị
+          if [ ! -s "$TRACK_FILE" ]; then # Nếu file thiếu hoặc rỗng
+            echo "Missing track fingerprint file: $TRACK_FILE" >&2 # In lỗi
+            exit 1 # Dừng với mã lỗi
+          fi # Hết điều kiện
 
-          # File chưa được theo dõi (lần đầu) hoặc nội dung đổi đều cho ra dòng không rỗng.
-          if [ -z "$(git status --porcelain -- "$TRACK_FILE")" ]; then
-            echo "Track unchanged — nothing to publish."
-            exit 0
-          fi
+          if [ -z "$(git status --porcelain -- "$TRACK_FILE")" ]; then # Nếu bài hát không đổi
+            echo "Track unchanged — nothing to publish." # Thông báo
+            exit 0 # Kết thúc bình thường
+          fi # Hết điều kiện
 
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "github-actions[bot]" # Tên người commit
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com" # Email người commit
 
-          git add assets/listenbrainz-dark.svg assets/listenbrainz-light.svg "$TRACK_FILE"
-          git commit -q -m "chore: update ListenBrainz card" -m "$(head -n 1 "$TRACK_FILE")"
+          git add assets/listenbrainz-dark.svg assets/listenbrainz-light.svg "$TRACK_FILE" # Chọn file cần lưu
+          git commit -q -m "chore: update ListenBrainz card" -m "$(head -n 1 "$TRACK_FILE")" # Tạo commit
 
-          # Phòng khi main vừa có commit mới từ bạn: rebase rồi mới push (không force).
-          git pull -q --rebase origin main
-          git push -q origin HEAD:main
-          echo "Published to main at $(git rev-parse --short HEAD)."
+          git pull -q --rebase origin main # Lấy commit mới nhất trước khi đẩy
+          git push -q origin HEAD:main # Đẩy lên nhánh main
+          echo "Published to main at $(git rev-parse --short HEAD)." # In mã commit

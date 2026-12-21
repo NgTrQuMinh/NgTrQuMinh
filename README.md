@@ -31,13 +31,6 @@
   </picture>
 </p>
 
-<!-- Ảnh do workflow Metrics tạo ra -->
-<p align="center"> <!-- Căn giữa các ảnh -->
-  <img src="metrics/overview.svg" alt="GitHub overview" /> <!-- Ảnh tổng quan -->
-  <img src="metrics/languages.svg" alt="Most used languages" /> <!-- Ảnh ngôn ngữ dùng nhiều -->
-  <img src="metrics/calendar.svg" alt="Contribution calendar" /> <!-- Ảnh lịch đóng góp -->
-</p> <!-- Kết thúc khối ảnh Metrics -->
-
 ## 🎧 Now Playing
 
 <p align="center">
