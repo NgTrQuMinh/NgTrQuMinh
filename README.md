@@ -31,14 +31,21 @@
   </picture>
 </p>
 
+<!-- Ảnh do workflow Metrics tạo ra -->
+<p align="center"> <!-- Căn giữa các ảnh -->
+  <img src="metrics/overview.svg" alt="GitHub overview" /> <!-- Ảnh tổng quan -->
+  <img src="metrics/languages.svg" alt="Most used languages" /> <!-- Ảnh ngôn ngữ dùng nhiều -->
+  <img src="metrics/calendar.svg" alt="Contribution calendar" /> <!-- Ảnh lịch đóng góp -->
+</p> <!-- Kết thúc khối ảnh Metrics -->
+
 ## 🎧 Now Playing
 
 <p align="center">
   <a href="https://listenbrainz.org/user/NgTrQuMinh/">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/NgTrQuMinh/NgTrQuMinh/listenbrainz-card/listenbrainz-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NgTrQuMinh/NgTrQuMinh/listenbrainz-card/listenbrainz-light.svg" />
-      <img src="https://raw.githubusercontent.com/NgTrQuMinh/NgTrQuMinh/listenbrainz-card/listenbrainz-light.svg" width="440" alt="ListenBrainz — recently played tracks by NgTrQuMinh" />
+      <source media="(prefers-color-scheme: dark)" srcset="assets/listenbrainz-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="assets/listenbrainz-light.svg" />
+      <img src="assets/listenbrainz-light.svg" width="440" alt="ListenBrainz — recently played tracks by NgTrQuMinh" />
     </picture>
   </a>
 </p>

@@ -1,68 +1,77 @@
-name: Metrics
+name: Metrics # Tên workflow
 
-on:
-  schedule: [{ cron: "0 0 * * *" }]
-  workflow_dispatch:
-  push:
-    branches: [main]
+on: # Các sự kiện kích hoạt
+  schedule: [{ cron: "0 0 * * *" }] # Chạy mỗi ngày lúc 00:00 UTC (07:00 Việt Nam)
+  workflow_dispatch: # Cho phép chạy bằng tay
+  push: # Chạy khi có commit mới
+    branches: [main] # Chỉ nhánh main
     # Tránh tự kích hoạt lại khi chính workflow (hoặc workflow ListenBrainz) commit file đầu ra.
-    paths-ignore:
-      - "metrics/**"
-      - "assets/**"
+    paths-ignore: # Bỏ qua thay đổi ở các thư mục sau
+      - "metrics/**" # Ảnh Metrics
+      - "assets/**" # Ảnh ListenBrainz
 
 # Dùng chung nhóm với workflow ListenBrainz để hai bên không ghi vào main cùng lúc.
-concurrency:
-  group: main-commits
-  cancel-in-progress: false
+concurrency: # Giới hạn chạy đồng thời
+  group: main-commits # Tên nhóm dùng chung
+  cancel-in-progress: false # Không hủy lượt đang chạy
 
-jobs:
-  metrics:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    permissions:
-      contents: write
-    steps:
-      - name: Overview
-        uses: lowlighter/metrics@latest
-        with:
-          token: ${{ secrets.METRICS_TOKEN }}
-          filename: metrics/overview.svg
-          base: header, activity, community, repositories, metadata
-          config_timezone: Asia/Ho_Chi_Minh
-          extras_css: |
+jobs: # Danh sách công việc
+  metrics: # Công việc tạo ảnh
+    runs-on: ubuntu-latest # Máy chạy Ubuntu
+    timeout-minutes: 15 # Tối đa 15 phút
+    permissions: # Quyền của công việc
+      contents: write # Cho phép ghi vào kho
+    steps: # Các bước thực hiện
+      - name: Check token # Dừng sớm nếu thiếu token
+        env: # Biến môi trường của bước này
+          METRICS_TOKEN: ${{ secrets.METRICS_TOKEN }} # Lấy token từ Actions secrets
+        run: | # Lệnh shell kiểm tra
+          # Nếu token rỗng thì báo lỗi rõ ràng và dừng
+          if [ -z "$METRICS_TOKEN" ]; then
+            echo "::error::Chưa có secret METRICS_TOKEN (Settings > Secrets and variables > Actions)"
+            exit 1
+          fi
+      - name: Overview # Ảnh tổng quan
+        uses: lowlighter/metrics@latest # Dùng action lowlighter/metrics
+        with: # Tham số của action
+          token: ${{ secrets.METRICS_TOKEN }} # Token cá nhân
+          filename: metrics/overview.svg # File đầu ra
+          base: header, activity, community, repositories, metadata # Phần nội dung cơ bản
+          config_timezone: Asia/Ho_Chi_Minh # Múi giờ Việt Nam
+          extras_css: | # CSS tùy chỉnh: màu chữ, biểu tượng, ẩn footer, giao diện tối
             svg{color:#57606a}
             .field svg{fill:#6e7781}
             footer{visibility:hidden}
             @media (prefers-color-scheme:dark){svg{color:#e6edf3}.field svg{fill:#b1bac4}}
 
-      - name: Languages
-        uses: lowlighter/metrics@latest
-        with:
-          token: ${{ secrets.METRICS_TOKEN }}
-          filename: metrics/languages.svg
-          base: ""
-          plugin_languages: yes
-          plugin_languages_sections: most-used
-          plugin_languages_details: bytes-size, percentage
-          plugin_languages_limit: 8
-          plugin_languages_other: yes
-          config_timezone: Asia/Ho_Chi_Minh
-          extras_css: |
+      - name: Languages # Ảnh ngôn ngữ
+        uses: lowlighter/metrics@latest # Dùng action lowlighter/metrics
+        with: # Tham số của action
+          token: ${{ secrets.METRICS_TOKEN }} # Token cá nhân
+          filename: metrics/languages.svg # File đầu ra
+          base: "" # Phần nội dung cơ bản
+          plugin_languages: yes # Bật thống kê ngôn ngữ
+          plugin_languages_sections: most-used # Ngôn ngữ dùng nhiều nhất
+          plugin_languages_details: bytes-size, percentage # Hiện dung lượng và phần trăm
+          plugin_languages_limit: 8 # Tối đa 8 ngôn ngữ
+          plugin_languages_other: yes # Gộp phần còn lại vào mục khác
+          config_timezone: Asia/Ho_Chi_Minh # Múi giờ Việt Nam
+          extras_css: | # CSS tùy chỉnh: màu chữ, biểu tượng, ẩn footer, giao diện tối
             svg{color:#57606a}
             .field svg{fill:#6e7781}
             footer{visibility:hidden}
             @media (prefers-color-scheme:dark){svg{color:#e6edf3}.field svg{fill:#b1bac4}}
 
-      - name: Isometric calendar
-        uses: lowlighter/metrics@latest
-        with:
-          token: ${{ secrets.METRICS_TOKEN }}
-          filename: metrics/calendar.svg
-          base: ""
-          plugin_isocalendar: yes
-          plugin_isocalendar_duration: half-year
-          config_timezone: Asia/Ho_Chi_Minh
-          extras_css: |
+      - name: Isometric calendar # Ảnh lịch đóng góp
+        uses: lowlighter/metrics@latest # Dùng action lowlighter/metrics
+        with: # Tham số của action
+          token: ${{ secrets.METRICS_TOKEN }} # Token cá nhân
+          filename: metrics/calendar.svg # File đầu ra
+          base: "" # Phần nội dung cơ bản
+          plugin_isocalendar: yes # Bật lịch dạng 3D
+          plugin_isocalendar_duration: half-year # Dữ liệu nửa năm
+          config_timezone: Asia/Ho_Chi_Minh # Múi giờ Việt Nam
+          extras_css: | # CSS tùy chỉnh: màu chữ, biểu tượng, ẩn footer, giao diện tối
             svg{color:#57606a}
             .field svg{fill:#6e7781}
             footer{visibility:hidden}
