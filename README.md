@@ -2,7 +2,7 @@
 
 ### Hi there, I'm Minh 👋
 
-**Web Developer from Vietnam** 🇻🇳
+**Developer from Vietnam** 🇻🇳
 
 *Always learning new technologies and building meaningful projects.*
 
