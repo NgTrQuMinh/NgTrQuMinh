@@ -139,25 +139,64 @@ const themes = {
 /*  ListenBrainz API + Cover Art Archive                               */
 /* ------------------------------------------------------------------ */
 
+// Gọi API trả JSON có retry: thử tối đa 3 lần, nghỉ 2s rồi 5s.
+// Kiểm tra Content-Type và JSON.parse ngay trong vòng thử lại để khi API trả trang HTML
+// (ví dụ trang thử thách Cloudflare / bảo trì) cũng được thử lại thay vì fail luôn.
+async function fetchJsonWithRetry(url, { headers, timeoutMs = LISTENS_TIMEOUT_MS, label = 'API' } = {}) {
+  let lastError;
+  for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt += 1) {
+    if (attempt > 0) await sleep(RETRY_DELAYS_MS[attempt - 1]);
+    try {
+      const res = await fetch(url, { headers, signal: AbortSignal.timeout(timeoutMs) });
+      const type = (res.headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
+      if (!res.ok) {
+        lastError = new Error(`HTTP ${res.status} (${type || 'không rõ content-type'})`);
+        continue;
+      }
+      if (!type.includes('json')) {
+        const body = (await res.text()).slice(0, 120).replace(/\s+/g, ' ');
+        lastError = new Error(`HTTP ${res.status} nhưng Content-Type là "${type || 'rỗng'}": ${body}`);
+        continue;
+      }
+      return await res.json();
+    } catch (error) {
+      lastError = error;
+    }
+  }
+  throw new Error(`[${label}] ${lastError?.message || lastError}`);
+}
+
+// Gọi API trả JSON; nếu lỗi thì trả null để chuyển sang nguồn ảnh khác.
+async function fetchJson(url) {
+  try {
+    return await fetchJsonWithRetry(url, {
+      headers: { 'User-Agent': 'NgTrQuMinh-GitHub-Profile-Card/1.0 (+https://github.com/NgTrQuMinh)' },
+      timeoutMs: COVER_TIMEOUT_MS,
+      label: 'Media',
+    });
+  } catch {
+    return null;
+  }
+}
+
 async function fetchListens() {
   // URL API lấy các bản ghi nghe gần nhất của user.
   const url = `https://api.listenbrainz.org/1/user/${encodeURIComponent(USERNAME)}/listens?count=${LIMIT}`;
   // Gọi API có retry: tối đa 3 lần, mỗi lần chờ tối đa 20 giây.
-  let res;
+  let json;
   try {
-    res = await fetchWithRetry(url, {
+    json = await fetchJsonWithRetry(url, {
       headers: {
         'User-Agent': 'NgTrQuMinh-GitHub-Profile-Card/1.0 (+https://github.com/NgTrQuMinh)',
         Accept: 'application/json',
       },
       timeoutMs: LISTENS_TIMEOUT_MS,
+      label: 'ListenBrainz',
     });
   } catch (error) {
     // Cả 3 lần đều lỗi thì ném lỗi để main() đặt process.exitCode = 1 (không ghi SVG, không push).
     throw new Error(`ListenBrainz API lỗi sau ${MAX_ATTEMPTS} lần thử cho user "${USERNAME}": ${error?.message || error}`);
   }
-  // Đọc body JSON của phản hồi.
-  const json = await res.json();
   // Chỉ lấy tối đa LIMIT bản ghi nghe gần nhất.
   return Array.isArray(json?.payload?.listens) ? json.payload.listens.slice(0, LIMIT) : [];
 }
@@ -189,19 +228,6 @@ async function fetchImageAsDataUri(url, timeoutMs = COVER_TIMEOUT_MS) {
   } catch {
     // Lỗi sau khi đã retry → trả null (thẻ vẫn vẽ được với ô nhạc thay thế).
     return null;
-  }
-}
-
-// Gọi API trả JSON; nếu lỗi thì trả null để chuyển sang nguồn ảnh khác.
-async function fetchJson(url) {
-  try { // Bắt lỗi mạng và lỗi HTTP
-    const res = await fetchWithRetry(url, { // Gọi API có thử lại
-      headers: { 'User-Agent': 'NgTrQuMinh-GitHub-Profile-Card/1.0 (+https://github.com/NgTrQuMinh)' }, // Tên ứng dụng gọi API
-      timeoutMs: COVER_TIMEOUT_MS, // Chờ tối đa 10 giây
-    }); // Kết thúc request
-    return await res.json(); // Đọc dữ liệu JSON
-  } catch { // Khi có lỗi
-    return null; // Coi như không có dữ liệu
   }
 }
 

@@ -19,12 +19,12 @@ jobs: # Danh sách công việc
     timeout-minutes: 5 # Tối đa 5 phút
     steps: # Các bước thực hiện
       - name: Checkout main # Tải mã nguồn
-        uses: actions/checkout@v4 # Action tải kho
+        uses: actions/checkout@v5 # Action tải kho
         with: # Tham số
           ref: main # Lấy nhánh main
 
       - name: Setup Node.js # Cài Node.js
-        uses: actions/setup-node@v4 # Action cài Node
+        uses: actions/setup-node@v5 # Action cài Node
         with: # Tham số
           node-version: 22 # Phiên bản 22
 
